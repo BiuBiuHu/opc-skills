@@ -2,7 +2,7 @@
 
 [English hub](README.md) | [English README](README.en.md)
 
-当前版本：`v0.6.2`
+当前版本：`v0.7.0`
 
 `opc-skills` 是一套编程 Agent 都能用的 Skill，面向 C 端业务研发：擅长开发用户侧 App/Web/小程序，以及配套的 B 端运营工作台。已写明的安装面包括 Codex、Cursor、Claude 和 `.agents`。主要给一人公司（OPC）和需要同时交付用户产品与运营工作台的小团队用。
 
@@ -267,11 +267,11 @@ npx opc-skills doctor
 
 ## 版本发布
 
-当前版本通过 `VERSION` 和 `CHANGELOG.md` 标记。本次发布版本为 `v0.6.2`。`package.json` 已对齐 `0.6.2`，npm 发布仍是独立动作，本 PR 不自动发布。
+当前版本通过 `VERSION` 和 `CHANGELOG.md` 标记。本次发布版本为 `v0.7.0`。`package.json` 已对齐 `0.7.0`；本次按明确授权发布 npm，发布后核验 registry latest、全新安装与存量更新。
 
 开源发布建议：
 
 - 为稳定版本创建 GitHub Release。
 - 补充示例任务和输出样例。
-- 为版本创建 tag，例如 `v0.6.2`。
+- 为版本创建 tag，例如 `v0.7.0`。
 - npm 包名 `opc-skills` 当前可用，但不要在未明确要求时发布到 npm。
