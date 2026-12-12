@@ -252,8 +252,11 @@ npx opc-skills doctor
 核对发布候选、deployment commit 和 worktree 归位：
 
 ```bash
-./scripts/check_release_integrity.sh /path/to/repo <candidate-commit> [default-branch] [deployment-commit]
+./scripts/check_release_integrity.sh /path/to/repo <candidate-commit> [default-branch] [deployment-commit] \
+  --release-matrix /path/to/repo/docs/feature/06-ops/release-matrix.json --stage preflight
 ```
+
+预检通过不能标记完成；核销前必须执行 `--stage complete`。矩阵格式与例外批准见 [可执行多端门禁](references/release-matrix-gate.md)。
 
 准备发布后文章素材：
 

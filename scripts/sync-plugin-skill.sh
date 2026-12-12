@@ -37,6 +37,7 @@ DOC_FILES=(
 SCRIPT_FILES=(
   scripts/check_project_coupling.sh
   scripts/check_release_integrity.sh
+  scripts/check_release_matrix.py
   scripts/prepare_post_release_content.sh
   scripts/start_rnd.sh
   scripts/sync-local-skills.py

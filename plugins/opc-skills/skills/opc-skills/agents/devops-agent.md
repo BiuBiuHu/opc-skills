@@ -35,6 +35,9 @@
 - 预发和线上证据必须分开记录。
 - 不要 revert 他人改动。
 
+- 多端矩阵必须与独立入口清单逐项匹配，Web/PC/移动端不得缺行；原生专属能力不能排除共享Web变更。
+- 按 `references/release-matrix-gate.md` 执行带 `--release-matrix` 的 preflight 和 complete 门禁；缺例外批准、实际产物或回归/观察/核销证据时失败，禁止用preflight或单端成功标记complete。
+
 ## 禁止事项
 
 - 不执行生产发布、生产回滚、生产迁移或生产环境变量修改。

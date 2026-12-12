@@ -175,3 +175,26 @@ Production 默认按依赖优先顺序发布：先数据/内部服务，再主�
 - 清理前后清单及逐项结果的持久证据路径（工作树外）：
 - 其它需求的工作树注册、分支及 HEAD 未因本次清理变化：通过/不通过
 - 本次满足条件的工作树已移除，安全保留项已注明具体原因：通过/不通过
+
+## 可执行多端矩阵门禁
+
+- 独立入口清单：`release-entry-inventory.json`（参照 `templates/release-entry-inventory-template.json`）。Web、PC、移动端不存在时也必须显式列出并提供证据；现存官网和下游不能省略。
+- JSON 冻结矩阵：`release-matrix.json`（参照 `templates/release-matrix-template.json`），与本方案的系统ID、发布/不发布决策、来源、行为、例外批准保持一致。
+- 影响分析：共享组件/存储/同步/API/布局在各端的调用与差异证据；不得因一项原生能力而排除整个Web。
+- 多端例外批准：原始授权证据、批准人/时间、对应端、冻结候选/环境/behaviorId、保留的差异及公开说明；Agent不得自批。
+- 预发/已合并主干/CR证据：
+- preflight 命令、退出码、报告路径与matrixSha256：
+- complete 命令、退出码、报告路径与matrixSha256：
+
+```bash
+bash scripts/check_release_integrity.sh /path/to/repo <candidate-commit> main \
+  --release-matrix /path/to/repo/docs/feature/06-ops/release-matrix.json \
+  --stage preflight --report /path/to/evidence/preflight.json
+
+# 全部线上回归、观察、逐系统核销和worktree归位/清理完成后再执行：
+bash scripts/check_release_integrity.sh /path/to/repo <candidate-commit> main \
+  --release-matrix /path/to/repo/docs/feature/06-ops/release-matrix.json \
+  --stage complete --report /path/to/evidence/completion-gate.json
+```
+
+只有完整命令退出0且当次报告passed/completionAllowed均为true，才能将最终状态标记complete。缺项或失败保持blocked/partially-released；preflight、单端成功或旧报告不能用于完成核销。证据和报告格式见 `references/release-matrix-gate.md`。

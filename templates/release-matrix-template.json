@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "status": "blocked",
+  "candidateCommit": "<full-source-commit>",
+  "userVisibleChange": null,
+  "behaviorId": "<current-user-visible-behavior>",
+  "inventory": "<repo-relative-entry-inventory.json>",
+  "impactEvidence": [],
+  "approval": {
+    "status": "awaiting-review",
+    "source": "user",
+    "candidateCommit": "<full-source-commit>",
+    "environment": "production",
+    "evidence": []
+  },
+  "systems": [
+    {
+      "id": "web",
+      "decision": "blocked",
+      "reason": "<inspect-this-entry-before-deciding>",
+      "repository": "<repository>",
+      "sourceCommit": "<full-source-commit>",
+      "version": "<reviewed-version>",
+      "entrypoint": "<fixed-entrypoint-or-channel>",
+      "evidence": [],
+      "rollbackEvidence": [],
+      "deployment": null,
+      "regression": {
+        "status": "pending",
+        "evidence": []
+      },
+      "verification": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "desktop",
+      "decision": "blocked",
+      "reason": "<inspect-this-entry-before-deciding>",
+      "repository": "<repository>",
+      "sourceCommit": "<full-source-commit>",
+      "version": "<reviewed-version>",
+      "entrypoint": "<fixed-entrypoint-or-channel>",
+      "evidence": [],
+      "rollbackEvidence": [],
+      "deployment": null,
+      "regression": {
+        "status": "pending",
+        "evidence": []
+      },
+      "verification": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "mobile",
+      "decision": "blocked",
+      "reason": "<inspect-this-entry-before-deciding>",
+      "repository": "<repository>",
+      "sourceCommit": "<full-source-commit>",
+      "version": "<reviewed-version>",
+      "entrypoint": "<fixed-entrypoint-or-channel>",
+      "evidence": [],
+      "rollbackEvidence": [],
+      "deployment": null,
+      "regression": {
+        "status": "pending",
+        "evidence": []
+      },
+      "verification": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "website",
+      "decision": "blocked",
+      "reason": "<inspect-this-entry-before-deciding>",
+      "repository": "<repository>",
+      "sourceCommit": "<full-source-commit>",
+      "version": "<reviewed-version>",
+      "entrypoint": "<fixed-entrypoint-or-channel>",
+      "evidence": [],
+      "rollbackEvidence": [],
+      "deployment": null,
+      "regression": {
+        "status": "pending",
+        "evidence": []
+      },
+      "verification": {
+        "status": "pending",
+        "evidence": []
+      }
+    }
+  ],
+  "checks": {
+    "preview": {
+      "status": "pending",
+      "evidence": []
+    },
+    "codeReview": {
+      "status": "pending",
+      "evidence": []
+    },
+    "defaultBranch": {
+      "status": "pending",
+      "evidence": []
+    },
+    "userVerification": {
+      "status": "pending",
+      "evidence": []
+    },
+    "syntheticProbes": {
+      "status": "pending",
+      "evidence": []
+    },
+    "dataAfter": {
+      "status": "pending",
+      "evidence": []
+    },
+    "runtimeLogs": {
+      "status": "pending",
+      "evidence": []
+    },
+    "aliasDrift": {
+      "status": "pending",
+      "evidence": []
+    },
+    "publicEntrypoints": {
+      "status": "pending",
+      "evidence": []
+    },
+    "worktreeSync": {
+      "status": "pending",
+      "evidence": []
+    },
+    "worktreeCleanup": {
+      "status": "pending",
+      "evidence": []
+    }
+  }
+}
