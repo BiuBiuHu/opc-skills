@@ -1,0 +1,71 @@
+{
+  "packageVersion": "0.7.0",
+  "sourceCommit": "1a225ee372a8e8b7b4b2efcc502ef955d4b43c95",
+  "oldNpmGitHead": "c753f2e1e8ea9c2e078d98f2a77061b319c0b0a6",
+  "scenarios": [
+    {
+      "scenario": "fresh",
+      "installations": [
+        {
+          "platform": ".codex",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".agents",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".cursor",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        }
+      ],
+      "doctor": "ok"
+    },
+    {
+      "scenario": "legacy-git",
+      "installations": [
+        {
+          "platform": ".codex",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".agents",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".cursor",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        }
+      ],
+      "doctor": "ok"
+    },
+    {
+      "scenario": "copied",
+      "installations": [
+        {
+          "platform": ".codex",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".agents",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        },
+        {
+          "platform": ".cursor",
+          "version": "0.7.0",
+          "matrixGateIncluded": true
+        }
+      ],
+      "doctor": "ok",
+      "independentLocalFilesPreserved": true
+    }
+  ]
+}

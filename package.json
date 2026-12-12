@@ -1,6 +1,6 @@
 {
   "name": "opc-skills",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "CLI to install, update, and diagnose the BiuBiuHu/opc-skills Codex skill",
   "bin": {
     "opc-skills": "bin/opc-skills.js"

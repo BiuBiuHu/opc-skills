@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) | [Hub README](README.md)
 
-Current version: `v0.6.2`
+Current version: `v0.7.0`
 
 `opc-skills` is a skill for coding agents that delivers consumer-facing apps, Web apps, mini programs, and their supporting operator consoles. Documented surfaces include Codex, Cursor, Claude, and `.agents`. It is aimed at solo builders / one-person companies (OPC) and small teams that ship both the user product and the ops console.
 
