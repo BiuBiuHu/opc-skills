@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "systems": [
+    {
+      "id": "web",
+      "platform": "web",
+      "present": null,
+      "evidence": []
+    },
+    {
+      "id": "desktop",
+      "platform": "desktop",
+      "present": null,
+      "evidence": []
+    },
+    {
+      "id": "mobile",
+      "platform": "mobile",
+      "present": null,
+      "evidence": []
+    },
+    {
+      "id": "website",
+      "platform": "website",
+      "present": null,
+      "evidence": []
+    }
+  ]
+}

@@ -89,3 +89,10 @@ Release PR 必须持续记录：
 - 失败、回滚、候选变化和 superseded PR。
 - Production 独立审批、deployment、线上回归和最终状态。
 - Production 真实用户验证、合成探针、DB after、日志观察窗口、callback/fixed alias 漂移检查，以及所有受影响仓库的远端默认分支与本地工作区归位。
+
+
+## 多端矩阵脚本门禁
+
+生产执行前必须按[可执行门禁](release-matrix-gate.md)运行 `check_release_integrity.sh ... --release-matrix <json> --stage preflight`，核对独立入口清单中的Web/PC/移动端、官网与下游。源代码含原生专属改动不代表Web共享行为无需发布；未获明确批准的多端例外必须阻断。
+
+Release PR最终归档、主干同步及本次worktree清理按原时序完成后，再运行同一矩阵的 `--stage complete`；命令非零或报告completionAllowed不为true时，PR最终正文/发布记录/完成文件不得标记complete。已在前置版本发布的端也要检查本次行为、产物和回归证据。将当次命令、退出码、矩阵摘要和报告路径回填同一PR；预发通过或单端产物成功不能替代该核销。

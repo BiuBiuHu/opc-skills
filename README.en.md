@@ -251,8 +251,11 @@ Check for project-specific coupling before publishing generic skill changes:
 Check release candidate ancestry, deployment commit mapping, and worktree reconciliation:
 
 ```bash
-./scripts/check_release_integrity.sh /path/to/repo <candidate-commit> [default-branch] [deployment-commit]
+./scripts/check_release_integrity.sh /path/to/repo <candidate-commit> [default-branch] [deployment-commit] \
+  --release-matrix /path/to/repo/docs/feature/06-ops/release-matrix.json --stage preflight
 ```
+
+Preflight does not permit completion; run `--stage complete` before sign-off. See the [multi-client matrix gate](references/release-matrix-gate.md) for input files and scoped exceptions.
 
 Prepare a post-release content source manifest:
 

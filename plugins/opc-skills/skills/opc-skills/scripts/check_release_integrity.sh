@@ -2,18 +2,49 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 <repo-root> <candidate-commit> [default-branch] [deployment-commit] [remote]" >&2
-  echo "Checks production candidate ancestry, deployment mapping, and default-branch worktrees." >&2
+  echo "Usage: $0 <repo-root> <candidate-commit> [default-branch] [deployment-commit] [remote] --release-matrix <json> [--stage preflight|complete] [--report <json>]" >&2
+  echo "Requires a multi-client matrix; preflight success does not authorize a complete status." >&2
   exit 2
 }
 
-[[ $# -ge 2 && $# -le 5 ]] || usage
-
-ROOT="$1"
-CANDIDATE="$2"
-DEFAULT_BRANCH="${3:-}"
-DEPLOYMENT_COMMIT="${4:-$CANDIDATE}"
-REMOTE="${5:-origin}"
+POSITIONAL=()
+MATRIX=""
+STAGE="preflight"
+REPORT=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --release-matrix) [[ $# -ge 2 ]] || usage; MATRIX="$2"; shift 2 ;;
+    --stage) [[ $# -ge 2 ]] || usage; STAGE="$2"; shift 2 ;;
+    --report) [[ $# -ge 2 ]] || usage; REPORT="$2"; shift 2 ;;
+    --help|-h) usage ;;
+    --*) usage ;;
+    *) POSITIONAL+=("$1"); shift ;;
+  esac
+done
+[[ ${#POSITIONAL[@]} -ge 2 && ${#POSITIONAL[@]} -le 5 ]] || usage
+[[ "$STAGE" == "preflight" || "$STAGE" == "complete" ]] || usage
+ROOT="${POSITIONAL[0]}"
+CANDIDATE="${POSITIONAL[1]}"
+DEFAULT_BRANCH="${POSITIONAL[2]:-}"
+DEPLOYMENT_COMMIT="${POSITIONAL[3]:-$CANDIDATE}"
+REMOTE="${POSITIONAL[4]:-origin}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# Never leave a previous successful receipt usable after a failing Git/matrix run.
+if [[ -n "$REPORT" ]]; then
+  python3 - "$REPORT" <<'REPORT_PY'
+import json
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+p.parent.mkdir(parents=True, exist_ok=True)
+p.write_text(json.dumps({"passed": False, "completionAllowed": False,
+                        "errors": ["Git/matrix checks have not completed"]}) + "\n")
+REPORT_PY
+fi
+[[ -n "$MATRIX" ]] || {
+  echo "FAIL: --release-matrix is required; Git-only checks cannot prove multi-client release coverage" >&2
+  exit 1
+}
 
 git_root="$(git -C "$ROOT" rev-parse --show-toplevel 2>/dev/null)" || {
   echo "FAIL: not a git repository: $ROOT" >&2
@@ -112,4 +143,11 @@ if [[ "$failed" -ne 0 ]]; then
   exit 1
 fi
 
-echo "PASS: release integrity checks completed."
+matrix_args=(--matrix "$MATRIX" --repo-root "$git_root" --candidate-commit "$candidate_sha" --stage "$STAGE")
+[[ -z "$REPORT" ]] || matrix_args+=(--report "$REPORT")
+python3 "$SCRIPT_DIR/check_release_matrix.py" "${matrix_args[@]}"
+if [[ "$STAGE" == "complete" ]]; then
+  echo "PASS: Git integrity and multi-client completion evidence checks passed."
+else
+  echo "PASS: release preflight passed; do not mark complete without --stage complete."
+fi

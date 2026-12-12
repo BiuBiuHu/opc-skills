@@ -121,6 +121,7 @@ Related notes from One PC:
 - Codex `$skill-installer`, Agent Plugin marketplace, and Hub notes: [docs/skills-hub.md](docs/skills-hub.md)
 - Agent Plugin package: [plugins/opc-skills/](plugins/opc-skills/)
 - Release integrity check: [scripts/check_release_integrity.sh](scripts/check_release_integrity.sh)
+- Multi-client matrix gate: [references/release-matrix-gate.md](references/release-matrix-gate.md); matrix input is mandatory, and preflight does not authorize completion.
 - Post-release content: [references/post-release-content.md](references/post-release-content.md)
 
 ## License
